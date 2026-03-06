@@ -1,0 +1,118 @@
+:root {
+    --bg-dark: #050505;
+    --card-bg: #121212;
+    --neon-gold: #ffcc00;
+    --gold-glow: 0 0 15px rgba(255, 204, 0, 0.3);
+    --window-border: #333;
+}
+
+* { box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+
+body {
+    background-color: var(--bg-dark);
+    color: #fff;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Container utama bergaya Window/Android */
+.app-container {
+    width: 100%;
+    max-width: 450px; /* Ukuran HP di Desktop */
+    height: 90vh;
+    background: var(--card-bg);
+    border: 2px solid var(--window-border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    box-shadow: var(--gold-glow);
+}
+
+/* Title Bar khas Windows */
+.title-bar {
+    background: #1a1a1a;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--window-border);
+}
+
+.window-controls span {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-left: 5px;
+}
+
+.dot-red { background: #ff5f56; }
+.dot-yellow { background: #ffbd2e; }
+.dot-green { background: #27c93f; }
+
+/* Konten Halaman */
+.content {
+    flex: 1;
+    padding: 25px;
+    overflow-y: auto;
+    text-align: center;
+}
+
+/* Gaya Input Android Modern */
+input {
+    width: 100%;
+    background: #1e1e1e;
+    border: 1px solid #444;
+    padding: 15px;
+    border-radius: 10px;
+    color: var(--neon-gold);
+    margin-bottom: 20px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: var(--neon-gold);
+    box-shadow: var(--gold-glow);
+}
+
+/* Tombol Premium */
+.btn-gold {
+    width: 100%;
+    padding: 15px;
+    background: var(--neon-gold);
+    color: #000;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.btn-gold:hover {
+    transform: scale(1.02);
+    box-shadow: var(--gold-glow);
+}
+
+.btn-back {
+    margin-top: 10px;
+    background: transparent;
+    color: #888;
+    border: none;
+    cursor: pointer;
+}
+
+/* Responsif untuk layar lebar (Window Mode) */
+@media (min-width: 768px) {
+    .app-container {
+        height: 600px;
+        border-radius: 15px;
+    }
+}

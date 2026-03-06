@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="title-bar">
+            <button class="btn-back" onclick="history.back()">← Kembali</button>
+        </div>
+        <div class="content">
+            <h3 style="color: var(--neon-gold)">Preview Video</h3>
+            <img id="prevImg" style="width:100%; border-radius:10px; border:1px solid var(--neon-gold);" src="">
+            <br><br>
+            <button class="btn-gold" onclick="goRes()">Pilih Kualitas</button>
+        </div>
+    </div>
+    <script>
+        const id = new URLSearchParams(window.location.search).get('id');
+        document.getElementById('prevImg').src = `https://img.youtube.com/vi/${id}/mqdefault.jpg`;
+        function goRes() { window.location.href = `resolution.html?id=${id}`; }
+    </script>
+</body>
+</html>

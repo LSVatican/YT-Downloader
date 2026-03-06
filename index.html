@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="title-bar">
+            <span style="font-size: 12px; color: #888;">YT Downloader - Daus XD</span>
+            <div class="window-controls">
+                <span class="dot-yellow"></span>
+                <span class="dot-green"></span>
+                <span class="dot-red"></span>
+            </div>
+        </div>
+        <div class="content">
+            <h2 style="color: var(--neon-gold)">YouTube Grabber</h2>
+            <p style="color: #666; font-size: 14px;">Tempel link video di bawah ini</p>
+            <input type="text" id="videoLink" placeholder="https://youtube.com/...">
+            <button class="btn-gold" onclick="nextPage()">Lanjutkan</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        function nextPage() {
+            const id = getYouTubeID(document.getElementById('videoLink').value);
+            if(id) window.location.href = `preview.html?id=${id}`;
+            else alert("Link tidak valid!");
+        }
+    </script>
+</body>
+</html>

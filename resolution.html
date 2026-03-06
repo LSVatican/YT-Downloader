@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="title-bar"><span>Pilih Kualitas</span></div>
+        <div class="content">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <button class="btn-gold" onclick="dl('maxresdefault')">Ultra HD (1080p+)</button>
+                <button class="btn-gold" onclick="dl('sddefault')">Standard (480p)</button>
+                <button class="btn-gold" onclick="dl('hqdefault')">High Quality (720p)</button>
+                <button class="btn-back" onclick="history.back()">Batal</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        const id = new URLSearchParams(window.location.search).get('id');
+        function dl(q) { window.location.href = `download.html?id=${id}&q=${q}`; }
+    </script>
+</body>
+</html>

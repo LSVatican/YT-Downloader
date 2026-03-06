@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="title-bar"><span>Download Selesai</span></div>
+        <div class="content">
+            <img id="fImg" style="width:100%; border-radius:10px;" src="">
+            <h3 style="color: var(--neon-gold)">Berhasil!</h3>
+            <a id="dlLink" download="thumbnail.jpg">
+                <button class="btn-gold">Simpan ke Galeri / Folder</button>
+            </a>
+            <button class="btn-back" onclick="window.location.href='index.html'">Download Lagi</button>
+        </div>
+    </div>
+    <script>
+        const p = new URLSearchParams(window.location.search);
+        const url = `https://img.youtube.com/vi/${p.get('id')}/${p.get('q')}.jpg`;
+        document.getElementById('fImg').src = url;
+        document.getElementById('dlLink').href = url;
+    </script>
+</body>
+</html>
